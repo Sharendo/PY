@@ -1,4 +1,4 @@
-"""РК № 1. Вариант 25. Разделы и документы."""
+"""РК № 1. Вариант 25-Г. Разделы и документы."""
 from dataclasses import dataclass
 
 
@@ -47,25 +47,28 @@ def main():
     doc_by_id = {d.id: d for d in documents}
     section_by_id = {s.id: s for s in sections}
 
-    print("А1. Разделы по основным документам")
-    pairs = [(doc_by_id[s.document_id].title, s.title) for s in sections]
-    for document, section in sorted(pairs):
-        print(f"{document} — {section}")
+    print("Г1. Документы на букву «А» и их основные разделы")
+    for d in documents:
+        if d.title.casefold().startswith("а"):
+            titles = [s.title for s in sections if s.document_id == d.id]
+            print(f"{d.title} — {', '.join(titles)}")
 
-    print("\nА2. Суммарное число страниц по убыванию")
-    totals = [
-        (d.title, sum(s.pages for s in sections if s.document_id == d.id))
-        for d in documents
-    ]
-    for document, pages in sorted(totals, key=lambda row: -row[1]):
+    print("\nГ2. Максимальное число страниц по возрастанию")
+    maxima = []
+    for d in documents:
+        pages = [s.pages for s in sections if s.document_id == d.id]
+        if pages:
+            maxima.append((d.title, max(pages)))
+    for document, pages in sorted(maxima, key=lambda row: row[1]):
         print(f"{document} — {pages}")
 
-    print("\nА3. Разделы документов со словом «документ» в названии")
-    for d in documents:
-        if "документ" in d.title.casefold().split():
-            titles = [section_by_id[link.section_id].title for link in links
-                      if link.document_id == d.id]
-            print(f"{d.title} — {', '.join(titles)}")
+    print("\nГ3. Все связи разделов и документов по документам")
+    pairs = [
+        (doc_by_id[link.document_id].title, section_by_id[link.section_id].title)
+        for link in links
+    ]
+    for document, section in sorted(pairs):
+        print(f"{document} — {section}")
 
 
 if __name__ == "__main__":
